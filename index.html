@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A parts catalogue AI agents can order from: a working demo</title>
+<meta name="description" content="A short demo: an API and an MCP server that let an AI assistant find the right plumbing or HVAC part, check delivery and place the order, with the supplier's view. Sample data only.">
+<meta property="og:title" content="A parts catalogue AI agents can order from">
+<meta property="og:description" content="A working demo by Simon Juma: parts API, MCP server, supplier's view. Sample data only.">
+<meta property="og:image" content="https://alibcjh.github.io/agent-ordering-demo/poster.png">
+<style>
+  :root { --ink: #191919; --muted: #5f6672; --line: #e6e8ec; --page: #f6f7f9; --accent: #1b64be; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 880px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 40px 0 10px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 19px; color: var(--muted); margin-bottom: 24px; }
+  video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; border-radius: 12px; border: 1px solid var(--line); }
+  .notice { margin: 18px 0 0; padding: 12px 16px; background: #fff8e6; border: 1px solid #f1dfae; border-radius: 10px; font-size: 16px; }
+  ul { margin: 0; padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  a { color: var(--accent); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .card b { display: block; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 15.5px; }
+  footer { margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px; }
+  @media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>A parts catalogue AI agents can order from</h1>
+  <p class="lead">A working demo of an agent-facing layer for an online plumbing, heating and HVAC parts supplier. About a minute and a half, no sound, captions on screen.</p>
+
+  <video controls preload="metadata" poster="poster.png">
+    <source src="demo.webm" type="video/webm">
+    Your browser cannot play this video. <a href="demo.webm">Download it</a> instead.
+  </video>
+
+  <p class="notice"><strong>Sample data.</strong> All 422 parts, brands, prices and stock levels in the demo are invented. Orders are not real, and the traffic and revenue figures on the dashboard are simulated. It is an independent demo and is not affiliated with any supplier.</p>
+
+  <h2>What the video shows</h2>
+  <div class="steps">
+    <div class="card"><b>1. An agent places an order</b><span>A real Claude session turns a discontinued pump number into the current part, adds two valves, checks delivery to the job site and orders: 9 calls, $301.37.</span></div>
+    <div class="card"><b>2. A person stays in charge</b><span>Each agent key has a per-order limit. A larger order is held, and the agent hands a checkout link to a person.</span></div>
+    <div class="card"><b>3. The supplier sees it all</b><span>Revenue from agent orders, carts that became orders, held orders, and searches that found nothing.</span></div>
+  </div>
+
+  <h2>How it is built</h2>
+  <ul>
+    <li><strong>A thin layer.</strong> The MCP server only calls a REST API over the catalogue and holds no data of its own.</li>
+    <li><strong>One key per agent.</strong> Each caller passes its own API key through. The key decides whether it may order and how large an order it may place without a person.</li>
+    <li><strong>Cross-reference first.</strong> The number on an old or discontinued part leads straight to the current part.</li>
+    <li><strong>Search by specification.</strong> Size, connection, voltage and so on, as exact filters, with stock and a delivery date for a ZIP code.</li>
+    <li><strong>Two transports.</strong> stdio for desktop assistants and streamable HTTP for hosted use.</li>
+  </ul>
+
+  <footer>
+    Built by Simon Juma. I build MCP servers and API layers.
+    Find me on <a href="https://github.com/ALIBCJH">GitHub</a>, or reply to the email that brought you here.
+  </footer>
+</main>
+</body>
+</html>
